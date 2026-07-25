@@ -2,122 +2,73 @@
 
 > **Predict. Prevent. Protect.**
 
-## Overview
+![Status](https://img.shields.io/badge/status-hackathon%20prototype-E8442E)
+![Data](https://img.shields.io/badge/data-100%25%20synthetic-orange)
+![Built For](https://img.shields.io/badge/built%20for-KSP%20Datathon%202026-1F5FDB)
 
-**CrimeVision AI** is an AI-powered crime analytics and visualization platform designed as a hackathon prototype for the Karnataka State Police / State Crime Records Bureau (SCRB). The platform demonstrates how artificial intelligence can support law enforcement by identifying crime hotspots, explaining AI-generated risk assessments, visualizing suspect relationships, and monitoring crime trends through an interactive command-center dashboard.
+CrimeVision AI is an AI-powered crime analytics and visualization platform developed as a hackathon prototype for the Karnataka State Police (SCRB). It demonstrates how Explainable AI can support law enforcement by identifying crime hotspots, visualizing suspect networks, detecting emerging crime trends, and providing transparent AI-driven risk assessments through an interactive command-center dashboard.
 
-Built with a modern glassmorphism interface and powered by synthetic data, CrimeVision AI showcases the future of intelligent policing while emphasizing transparency through Explainable AI (XAI). The application is designed as a fully interactive end-to-end prototype that can later be integrated with real-world data sources and backend services.
+The platform is built entirely using synthetic data for demonstration purposes, ensuring privacy while showcasing the potential of AI-assisted policing.
 
----
-
-## Key Features
-
-### 🗺️ AI Crime Hotspot Dashboard
-
-* Interactive hotspot map with color-coded risk zones
-* Clickable incident markers with AI-generated risk analysis
-* Real-time style dashboard experience
-* Plain-language explanations for each prediction
-
-### 🧠 Explainable AI (XAI)
-
-* Transparent AI risk scoring
-* Feature importance visualization
-* SHAP-inspired contribution breakdown
-* Human-readable explanations that help officers understand why a location is considered high risk
-
-### 🕸️ Suspect Network Intelligence
-
-* Interactive force-directed relationship graph
-* Visualization of suspects, locations, and shared assets
-* Connection tracing across multiple districts
-* Relationship exploration for investigative analysis
-
-### 📈 Crime Trends & Alerts
-
-* Crime trend visualization with interactive charts
-* Mock alert feed with severity indicators
-* Weekly crime spike monitoring
-* Timeline of emerging crime patterns
-
-### 👮 Role-Based Dashboard
-
-* Investigator View for operational analysis
-* Supervisor View with governance and audit logs
-* Demonstrates accountability and oversight within AI-assisted decision-making
-
-### 🎨 Modern Command Center Interface
-
-* Premium dark-themed dashboard
-* Glassmorphism design with soft ambient lighting
-* Smooth animations and transitions
-* Responsive layout optimized for desktop demonstrations
+🔗 **Live Demo:** https://crimevision-ai-chi.vercel.app/
 
 ---
 
-## Technology Stack
+## ✨ Features
 
-### Frontend
+- 🗺️ **AI Crime Hotspot Dashboard**
+  - Interactive crime hotspot visualization with risk-based zones
+  - Drill-down analysis from district to station level
+  - AI-generated risk scores with plain-language explanations
 
-* React + Vite
-* Tailwind CSS
-* Framer Motion
-* React Router
+- 🧠 **Explainable AI (XAI)**
+  - Transparent risk scoring with feature importance
+  - Human-readable explanations for every prediction
+  - Confidence-based assessment to improve trust and accountability
 
-### Data Visualization
+- 🕸️ **Suspect Network Intelligence**
+  - Interactive relationship graph connecting suspects, victims, and locations
+  - Cross-district connection tracing
+  - Similar case identification based on modus operandi
 
-* Recharts
-* React Force Graph
-* Leaflet (Mock Interactive Map)
+- 📈 **Crime Trends & Alerts**
+  - Crime trend visualization with spike detection
+  - AI-based anomaly detection
+  - Severity-based alert system with recommended actions
 
-### Data Layer
+- 👮 **Role-Based Dashboard**
+  - Investigator view for operational analysis
+  - Supervisor view with AI audit logs and activity tracking
 
-* Synthetic JSON datasets
-* Mock crime records
-* Risk scores
-* Suspect relationship graphs
-* Alert feeds
-* Audit logs
-
----
-
-## Demo Workflow
-
-The application supports a complete interactive demonstration:
-
-1. Landing on the hero page with the **"Predict. Prevent. Protect."** message.
-2. Navigating to the AI Crime Dashboard.
-3. Selecting a high-risk hotspot to view AI-generated risk analysis.
-4. Expanding the Explainable AI section to understand contributing factors.
-5. Exploring the Suspect Network visualization and relationship mapping.
-6. Viewing crime trends and intelligent alerts.
-7. Switching from Investigator to Supervisor mode to display audit logs.
-8. Returning to the landing page to conclude the demonstration.
+- 🎨 **Modern Command Center UI**
+  - Glassmorphism-inspired interface
+  - Responsive dashboard design
+  - Smooth animations and interactive visualizations
 
 ---
 
-## Future Scope
+## 🛠️ Technologies Used
 
-* Real-time crime data integration
-* AI-powered crime prediction models
-* GIS-based mapping and geospatial analytics
-* CCTV and surveillance integration
-* FIR text analysis using Natural Language Processing
-* Vehicle and asset intelligence tracking
-* Multi-agency collaboration platform
-* Secure authentication and role-based access control
-* Cloud deployment with scalable backend services
-
----
-
-## Disclaimer
-
-CrimeVision AI is a hackathon prototype developed for educational and demonstration purposes. All crime records, locations, identifiers, risk scores, suspect relationships, and analytics are entirely fictional and generated using synthetic data. The application does not represent any real investigation, individual, or law enforcement database.
+- React
+- Vite
+- Tailwind CSS
+- Framer Motion
+- React Router
+- Recharts
+- React Force Graph
+- Leaflet
+- Synthetic JSON datasets
 
 ---
 
-## Tagline
+## ⚠️ Disclaimer
 
-**Predict. Prevent. Protect.**
+CrimeVision AI is a hackathon prototype created solely for educational and demonstration purposes.
+
+All crime records, locations, suspects, risk scores, and analytics displayed in the application are **entirely synthetic** and do not represent any real individuals, investigations, or law enforcement databases.
+
+---
+
+# Predict. Prevent. Protect.
 
 *Transforming crime data into actionable intelligence through Explainable AI.*
