@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CrimeVision AI — Karnataka State Police / SCRB Command Platform</title>
-  <meta name="description" content="AI-driven crime analytics and visualization platform for Karnataka State Police / SCRB." />
-  
+  <meta name="description"
+    content="AI-driven crime analytics and visualization platform for Karnataka State Police / SCRB." />
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+
   <!-- React, ReactDOM, Babel, D3 -->
   <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -44,10 +47,23 @@
 
   <style>
     /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: rgba(10,10,18,0.6); }
-    ::-webkit-scrollbar-thumb { background: rgba(232,68,46,0.3); border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(232,68,46,0.6); }
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(10, 10, 18, 0.6);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(232, 68, 46, 0.3);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(232, 68, 46, 0.6);
+    }
 
     /* Noise grain overlay */
     body::before {
@@ -68,7 +84,7 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
-    
+
     .glass-panel-hover:hover {
       border-color: rgba(232, 68, 46, 0.3);
       box-shadow: 0 25px 60px rgba(232, 68, 46, 0.12);
@@ -97,13 +113,67 @@
     }
 
     @keyframes pulseBlob {
-      0% { transform: scale(1) translate(0, 0); opacity: 0.45; }
-      50% { transform: scale(1.08) translate(-40px, 30px); opacity: 0.55; }
-      100% { transform: scale(0.95) translate(20px, -20px); opacity: 0.4; }
+      0% {
+        transform: scale(1) translate(0, 0);
+        opacity: 0.45;
+      }
+
+      50% {
+        transform: scale(1.08) translate(-40px, 30px);
+        opacity: 0.55;
+      }
+
+      100% {
+        transform: scale(0.95) translate(20px, -20px);
+        opacity: 0.4;
+      }
+    }
+
+    /* Print styles for Audit PDF export */
+    @media print {
+
+      body::before,
+      .glowing-blob,
+      aside,
+      header,
+      footer,
+      button,
+      select {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      .glass-panel,
+      .glass-card {
+        background: #ffffff !important;
+        border: 1px solid #d1d5db !important;
+        box-shadow: none !important;
+        color: #000000 !important;
+        backdrop-filter: none !important;
+      }
+
+      .text-white {
+        color: #111827 !important;
+      }
+
+      .text-brand-grayText,
+      .text-brand-dimText {
+        color: #4b5563 !important;
+      }
+
+      .text-brand-red {
+        color: #dc2626 !important;
+      }
     }
   </style>
 </head>
-<body class="bg-[#0A0A12] text-white font-sans overflow-x-hidden min-h-screen relative selection:bg-brand-red selection:text-white">
+
+<body
+  class="bg-[#0A0A12] text-white font-sans overflow-x-hidden min-h-screen relative selection:bg-brand-red selection:text-white">
 
   <!-- Background Glowing Blob -->
   <div class="glowing-blob"></div>
@@ -155,7 +225,11 @@
           { name: 'Vehicle movement anomaly', weight: 12 }
         ],
         incidents: '14 incidents in last 7 days',
-        primaryMO: 'Break-in / Commercial'
+        primaryMO: 'Break-in / Commercial',
+        socioEconomic: {
+          density: 'High',
+          label: 'High-density urban zone, elevated economic stress index — consistent with predicted risk pattern'
+        }
       },
       {
         id: 'pin-2',
@@ -173,7 +247,11 @@
           { name: 'Historical venue vulnerability', weight: 10 }
         ],
         incidents: '9 incidents in last 48 hrs',
-        primaryMO: 'Cargo / Warehouse Theft'
+        primaryMO: 'Cargo / Warehouse Theft',
+        socioEconomic: {
+          density: 'High',
+          label: 'High-density industrial corridor, elevated economic stress index — consistent with predicted risk pattern'
+        }
       },
       {
         id: 'pin-3',
@@ -191,7 +269,11 @@
           { name: 'Suspect proximity footprint', weight: 12 }
         ],
         incidents: '6 vehicle thefts in 5 days',
-        primaryMO: 'Two-Wheeler Snatch'
+        primaryMO: 'Two-Wheeler Snatch',
+        socioEconomic: {
+          density: 'Medium',
+          label: 'Medium-density commercial hub, moderate economic stress index — consistent with predicted risk pattern'
+        }
       },
       {
         id: 'pin-4',
@@ -209,7 +291,11 @@
           { name: 'Shift change delay window', weight: 10 }
         ],
         incidents: '11 snatching complaints',
-        primaryMO: 'Chain Snatching / Phone Snatch'
+        primaryMO: 'Chain Snatching / Phone Snatch',
+        socioEconomic: {
+          density: 'Medium',
+          label: 'High footfall transit hub, moderate economic stress index — consistent with predicted risk pattern'
+        }
       },
       {
         id: 'pin-5',
@@ -227,7 +313,11 @@
           { name: 'Traffic density index', weight: 10 }
         ],
         incidents: '2 minor incidents',
-        primaryMO: 'Baseline Surveillance'
+        primaryMO: 'Baseline Surveillance',
+        socioEconomic: {
+          density: 'Low',
+          label: 'Low-density commercial zone, low economic stress index — consistent with predicted risk pattern'
+        }
       }
     ];
 
@@ -260,11 +350,71 @@
     };
 
     const MOCK_ALERTS = [
-      { id: 1, title: 'Burglary hotspot +23% this week — Zone 14 (Shivajinagar)', severity: 'CRITICAL', time: '12 mins ago', district: 'Bengaluru Central', code: 'ALT-8821' },
-      { id: 2, title: 'Cross-District Suspect Link Detected (KA-01-MJ-4921)', severity: 'HIGH', time: '34 mins ago', district: 'Peenya / Hubballi', code: 'ALT-8820' },
-      { id: 3, title: 'Night Patrol Coverage Anomaly — Jayanagar 4th Block', severity: 'MEDIUM', time: '1 hour ago', district: 'Bengaluru South', code: 'ALT-8819' },
-      { id: 4, title: 'Predictive Model Update: 88% probability incident spike in 48h', severity: 'HIGH', time: '2 hours ago', district: 'Kolar Gold Fields', code: 'ALT-8818' },
-      { id: 5, title: 'Automated ANPR Flag: Wanted Vehicle spotted at Toll Plaza #4', severity: 'CRITICAL', time: '3 hours ago', district: 'Tumakuru Highway', code: 'ALT-8817' }
+      {
+        id: 1,
+        title: 'Burglary hotspot +23% this week — Zone 14 (Shivajinagar)',
+        severity: 'CRITICAL',
+        time: '12 mins ago',
+        district: 'Bengaluru Central',
+        code: 'ALT-8821',
+        actionPlan: [
+          'Deploy night patrol unit (Patrol-14) to commercial district grid 4B',
+          'Cross-reference suspect database for repeat MO matches (Window grille break-ins)',
+          'Notify station SHO & alert local beat officers for increased CCTV monitoring'
+        ]
+      },
+      {
+        id: 2,
+        title: 'Cross-District Suspect Link Detected (KA-01-MJ-4921)',
+        severity: 'HIGH',
+        time: '34 mins ago',
+        district: 'Peenya / Hubballi',
+        code: 'ALT-8820',
+        actionPlan: [
+          'Issue automated highway ANPR alert to Tumakuru Toll Plaza #4',
+          'Coordinate joint interception vector with Peenya PS & Hubballi SCRB team',
+          'Request call detail records (CDR) for associated SIM (+91 98450-SIM)'
+        ]
+      },
+      {
+        id: 3,
+        title: 'Night Patrol Coverage Anomaly — Jayanagar 4th Block',
+        severity: 'MEDIUM',
+        time: '1 hour ago',
+        district: 'Bengaluru South',
+        code: 'ALT-8819',
+        actionPlan: [
+          'Reroute South Zone Hoysala patrol unit to cover CCTV blindspot area',
+          'Request emergency beat rotation update from Jayanagar Station master',
+          'Log coverage gap variance in SCRB supervisor audit report'
+        ]
+      },
+      {
+        id: 4,
+        title: 'Predictive Model Update: 88% probability incident spike in 48h',
+        severity: 'HIGH',
+        time: '2 hours ago',
+        district: 'Kolar Gold Fields',
+        code: 'ALT-8818',
+        actionPlan: [
+          'Pre-position preventive police bandobast at high-value commercial centers',
+          'Brief sector inspectors on SHAP risk factor attribution breakdown',
+          'Initiate preventive checks on registered repeat offenders in KGF zone'
+        ]
+      },
+      {
+        id: 5,
+        title: 'Automated ANPR Flag: Wanted Vehicle spotted at Toll Plaza #4',
+        severity: 'CRITICAL',
+        time: '3 hours ago',
+        district: 'Tumakuru Highway',
+        code: 'ALT-8817',
+        actionPlan: [
+          'Dispatch nearest Highway Patrol vehicle to intercept KA-01-MJ-4921 SUV',
+          'Notify regional control room to seal exit toll booths along NH-44',
+          'Alert forensic unit for immediate vehicle search upon apprehension'
+        ]
+      }
     ];
 
     const MOCK_AUDIT_LOGS = [
@@ -280,9 +430,9 @@
       <div className="flex items-center gap-3 cursor-pointer select-none group">
         <div className="w-8 h-8 relative flex items-center justify-center">
           <svg viewBox="0 0 36 36" fill="none" className="w-full h-full filter drop-shadow-[0_0_8px_rgba(232,68,46,0.7)] group-hover:scale-105 transition-transform">
-            <circle cx="18" cy="18" r="16.5" stroke="#E8442E" strokeWidth="0.8" strokeDasharray="2 3" opacity="0.6"/>
-            <path d="M4 18 C9 10, 27 10, 32 18 C27 26, 9 26, 4 18Z" stroke="white" strokeWidth="1.2" fill="none" opacity="0.9"/>
-            <circle cx="18" cy="18" r="5.5" stroke="#E8442E" strokeWidth="1.2" fill="none"/>
+            <circle cx="18" cy="18" r="16.5" stroke="#E8442E" strokeWidth="0.8" strokeDasharray="2 3" opacity="0.6" />
+            <path d="M4 18 C9 10, 27 10, 32 18 C27 26, 9 26, 4 18Z" stroke="white" strokeWidth="1.2" fill="none" opacity="0.9" />
+            <circle cx="18" cy="18" r="5.5" stroke="#E8442E" strokeWidth="1.2" fill="none" />
             <circle cx="18" cy="18" r="2.5" fill="#E8442E" />
           </svg>
         </div>
@@ -330,7 +480,7 @@
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-brand-grayText mb-1.5">Official Govt Email</label>
-                <input 
+                <input
                   type="email"
                   required
                   placeholder="officer@ksp.gov.in"
@@ -342,7 +492,7 @@
 
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-brand-grayText mb-1.5">Security Password</label>
-                <input 
+                <input
                   type="password"
                   required
                   placeholder="••••••••"
@@ -392,52 +542,52 @@
     };
 
     // SIDEBAR NAVIGATION COMPONENT (WITH AUDIT FEED EMBEDDED EXCLUSIVELY FOR SUPERVISOR)
-    const SidebarNav = ({ activeTab, setActiveTab, currentUser, onLogout, role, setRole }) => {
+    const SidebarNav = ({ activeTab, setActiveTab, currentUser, onLogout, role, setRole, mobileNavOpen, setMobileNavOpen }) => {
       const isSupervisor = role === 'Supervisor';
 
       const baseItems = [
-        { 
-          id: 'hero', 
-          label: 'Platform Overview', 
+        {
+          id: 'hero',
+          label: 'Platform Overview',
           desc: 'KSP Command Summary',
           icon: (
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
               <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
             </svg>
-          ) 
+          )
         },
-        { 
-          id: 'dashboard', 
-          label: 'Hotspot Map & Risk', 
+        {
+          id: 'dashboard',
+          label: 'Hotspot Map & Risk',
           desc: '5 Active Zone Pins',
           badge: '5 Pins',
           icon: (
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
             </svg>
-          ) 
+          )
         },
-        { 
-          id: 'network', 
-          label: 'Suspect Network Graph', 
+        {
+          id: 'network',
+          label: 'Suspect Network Graph',
           desc: 'Cross-District Links',
           badge: '10 Nodes',
           icon: (
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
               <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
-          ) 
+          )
         },
-        { 
-          id: 'alerts', 
-          label: 'Alert Feed & Trends', 
+        {
+          id: 'alerts',
+          label: 'Alert Feed & Trends',
           desc: '+23% Incident Spike',
           badge: '+23%',
           icon: (
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
             </svg>
-          ) 
+          )
         }
       ];
 
@@ -456,111 +606,126 @@
       }
 
       return (
-        <aside className="w-72 bg-[#0A0A12]/95 backdrop-blur-2xl border-r border-white/10 flex flex-col justify-between h-screen sticky top-0 z-40 p-4 select-none overflow-y-auto">
-          <div>
-            <div className="pb-5 pt-2 border-b border-white/10 mb-4 px-2">
-              <Logo />
-            </div>
+        <React.Fragment>
+          {/* Mobile Overlay Backdrop */}
+          {mobileNavOpen && (
+            <div
+              onClick={() => setMobileNavOpen(false)}
+              className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 lg:hidden"
+            ></div>
+          )}
 
-            <div className="mb-4 p-3 rounded-2xl bg-white/5 border border-white/10">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-brand-red/20 border border-brand-red/40 flex items-center justify-center text-brand-red font-black text-xs">
-                  {currentUser.name[0]}
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-white leading-tight">{currentUser.name}</div>
-                  <div className="text-[10px] text-brand-dimText">{currentUser.badge} · <strong className="text-brand-red">{currentUser.role}</strong></div>
+          <aside className={`fixed lg:sticky top-0 left-0 z-50 w-72 bg-[#0A0A12]/98 backdrop-blur-2xl border-r border-white/10 flex flex-col justify-between h-screen p-4 select-none overflow-y-auto transition-transform duration-300 ${mobileNavOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0'
+            }`}>
+            <div>
+              <div className="pb-5 pt-2 border-b border-white/10 mb-4 px-2 flex items-center justify-between">
+                <Logo />
+                <button
+                  onClick={() => setMobileNavOpen(false)}
+                  className="lg:hidden text-brand-dimText hover:text-white text-lg font-bold px-2"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="mb-4 p-3 rounded-2xl bg-white/5 border border-white/10">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-full bg-brand-red/20 border border-brand-red/40 flex items-center justify-center text-brand-red font-black text-xs">
+                    {currentUser.name[0]}
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-white leading-tight">{currentUser.name}</div>
+                    <div className="text-[10px] text-brand-dimText">{currentUser.badge} · <strong className="text-brand-red">{currentUser.role}</strong></div>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="text-[10px] font-bold text-brand-dimText uppercase tracking-wider px-2 mb-2">
-              Navigation Modules
-            </div>
-            
-            <nav className="space-y-1.5">
-              {baseItems.map(item => {
-                const isActive = activeTab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => setActiveTab(item.id)}
-                    className={`w-full p-3 rounded-xl transition-all flex items-center justify-between text-left group ${
-                      isActive 
-                        ? 'bg-brand-red/15 border border-brand-red/40 text-white shadow-[0_0_15px_rgba(232,68,46,0.15)]' 
-                        : 'bg-transparent border border-transparent text-brand-grayText hover:bg-white/5 hover:text-white'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className={isActive ? 'text-brand-red' : 'text-brand-dimText group-hover:text-white'}>
-                        {item.icon}
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold leading-tight">{item.label}</div>
-                        <div className="text-[10px] text-brand-dimText mt-0.5">{item.desc}</div>
-                      </div>
-                    </div>
-                    {item.badge && (
-                      <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase ${
-                        isActive ? 'bg-brand-red text-white' : 'bg-white/10 text-brand-dimText'
-                      }`}>
-                        {item.badge}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </nav>
-
-            {isSupervisor && (
-              <div className="mt-6 pt-4 border-t border-white/10">
-                <div className="flex items-center justify-between mb-2.5 px-2">
-                  <span className="text-[10px] uppercase font-bold text-brand-red tracking-wider flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
-                    Supervisor Audit Feed
-                  </span>
-                  <span className="text-[9px] px-1.5 py-0.5 bg-brand-red/20 text-brand-red rounded-full font-mono font-bold">LIVE</span>
-                </div>
-
-                <div className="space-y-2 max-h-52 overflow-y-auto pr-1">
-                  {MOCK_AUDIT_LOGS.slice(0, 4).map(log => (
-                    <div key={log.id} className="bg-white/5 p-2 rounded-lg text-[10px] border border-white/5">
-                      <div className="flex justify-between font-semibold text-brand-grayText">
-                        <span className="truncate max-w-[120px]">{log.user.split(' ')[0]} {log.user.split(' ')[1]}</span>
-                        <span className="text-brand-dimText text-[9px]">{log.timestamp.split(' ')[1]}</span>
-                      </div>
-                      <div className="text-white font-bold mt-0.5 text-[10px] leading-tight">{log.action}</div>
-                    </div>
-                  ))}
-                </div>
+              <div className="text-[10px] font-bold text-brand-dimText uppercase tracking-wider px-2 mb-2">
+                Navigation Modules
               </div>
-            )}
-          </div>
 
-          <div className="pt-4 mt-4 border-t border-white/10 space-y-3">
-            <div className="flex items-center justify-between px-2">
-              <span className="text-[10px] uppercase font-bold text-brand-dimText">Role Mode:</span>
-              <select 
-                value={role} 
-                onChange={(e) => setRole(e.target.value)}
-                className="bg-white/5 border border-white/10 text-white text-xs font-bold rounded-lg px-2 py-1 outline-none cursor-pointer"
+              <nav className="space-y-1.5">
+                {baseItems.map(item => {
+                  const isActive = activeTab === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => setActiveTab(item.id)}
+                      className={`w-full p-3 rounded-xl transition-all flex items-center justify-between text-left group ${isActive
+                          ? 'bg-brand-red/15 border border-brand-red/40 text-white shadow-[0_0_15px_rgba(232,68,46,0.15)]'
+                          : 'bg-transparent border border-transparent text-brand-grayText hover:bg-white/5 hover:text-white'
+                        }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className={isActive ? 'text-brand-red' : 'text-brand-dimText group-hover:text-white'}>
+                          {item.icon}
+                        </div>
+                        <div>
+                          <div className="text-xs font-bold leading-tight">{item.label}</div>
+                          <div className="text-[10px] text-brand-dimText mt-0.5">{item.desc}</div>
+                        </div>
+                      </div>
+                      {item.badge && (
+                        <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase ${isActive ? 'bg-brand-red text-white' : 'bg-white/10 text-brand-dimText'
+                          }`}>
+                          {item.badge}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </nav>
+
+              {isSupervisor && (
+                <div className="mt-6 pt-4 border-t border-white/10">
+                  <div className="flex items-center justify-between mb-2.5 px-2">
+                    <span className="text-[10px] uppercase font-bold text-brand-red tracking-wider flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
+                      Supervisor Audit Feed
+                    </span>
+                    <span className="text-[9px] px-1.5 py-0.5 bg-brand-red/20 text-brand-red rounded-full font-mono font-bold">LIVE</span>
+                  </div>
+
+                  <div className="space-y-2 max-h-52 overflow-y-auto pr-1">
+                    {MOCK_AUDIT_LOGS.slice(0, 4).map(log => (
+                      <div key={log.id} className="bg-white/5 p-2 rounded-lg text-[10px] border border-white/5">
+                        <div className="flex justify-between font-semibold text-brand-grayText">
+                          <span className="truncate max-w-[120px]">{log.user.split(' ')[0]} {log.user.split(' ')[1]}</span>
+                          <span className="text-brand-dimText text-[9px]">{log.timestamp.split(' ')[1]}</span>
+                        </div>
+                        <div className="text-white font-bold mt-0.5 text-[10px] leading-tight">{log.action}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="pt-4 mt-4 border-t border-white/10 space-y-3">
+              <div className="flex items-center justify-between px-2">
+                <span className="text-[10px] uppercase font-bold text-brand-dimText">Role Mode:</span>
+                <select
+                  value={role}
+                  onChange={(e) => setRole(e.target.value)}
+                  className="bg-white/5 border border-white/10 text-white text-xs font-bold rounded-lg px-2 py-1 outline-none cursor-pointer"
+                >
+                  <option value="Investigator" className="bg-[#0E1116] text-white">Investigator</option>
+                  <option value="Supervisor" className="bg-[#0E1116] text-white">Supervisor</option>
+                </select>
+              </div>
+
+              <button
+                onClick={onLogout}
+                className="w-full py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2"
               >
-                <option value="Investigator" className="bg-[#0E1116] text-white">Investigator</option>
-                <option value="Supervisor" className="bg-[#0E1116] text-white">Supervisor</option>
-              </select>
+                <svg className="w-4 h-4 text-brand-dimText" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                <span>Sign Out</span>
+              </button>
             </div>
-
-            <button
-              onClick={onLogout}
-              className="w-full py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2"
-            >
-              <svg className="w-4 h-4 text-brand-dimText" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-              </svg>
-              <span>Sign Out</span>
-            </button>
-          </div>
-        </aside>
+          </aside>
+        </React.Fragment>
       );
     };
 
@@ -575,13 +740,13 @@
                 Karnataka State Police · SCRB Command
               </div>
 
-              <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
+              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
                 Predict<span className="text-brand-red">.</span><br />
                 Prevent<span className="text-brand-red">.</span><br />
                 <span className="text-brand-red">Protect</span><span className="text-brand-red">.</span>
               </h1>
 
-              <p className="text-brand-grayText text-base max-w-xl font-normal leading-relaxed">
+              <p className="text-brand-grayText text-sm md:text-base max-w-xl font-normal leading-relaxed">
                 AI-driven crime analytics and real-time visualization platform for Karnataka’s State Crime Records Bureau. Turn fragmented FIRs, offender networks, and spatial patterns into actionable command intelligence.
               </p>
 
@@ -597,18 +762,24 @@
                 </button>
               </div>
 
-              <div className="pt-6 grid grid-cols-3 gap-6 border-t border-white/10">
-                <div>
-                  <div className="text-3xl font-extrabold text-white tracking-tight">99.3<span className="text-brand-red text-xl">%</span></div>
-                  <div className="text-xs text-brand-dimText uppercase tracking-wider mt-1">Accuracy</div>
+              <div className="pt-6 border-t border-white/10">
+                <div className="grid grid-cols-3 gap-4 md:gap-6">
+                  <div>
+                    <div className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">99.3<span className="text-brand-red text-lg md:text-xl">%</span></div>
+                    <div className="text-[10px] md:text-xs text-brand-dimText uppercase tracking-wider mt-1">Accuracy</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">2.4<span className="text-brand-red text-lg md:text-xl">M+</span></div>
+                    <div className="text-[10px] md:text-xs text-brand-dimText uppercase tracking-wider mt-1">FIR Cases</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">176</div>
+                    <div className="text-[10px] md:text-xs text-brand-dimText uppercase tracking-wider mt-1">Districts</div>
+                  </div>
                 </div>
-                <div>
-                  <div className="text-3xl font-extrabold text-white tracking-tight">2.4<span className="text-brand-red text-xl">M+</span></div>
-                  <div className="text-xs text-brand-dimText uppercase tracking-wider mt-1">FIR Cases</div>
-                </div>
-                <div>
-                  <div className="text-3xl font-extrabold text-white tracking-tight">176</div>
-                  <div className="text-xs text-brand-dimText uppercase tracking-wider mt-1">Districts</div>
+                <div className="text-[11px] text-brand-dimText mt-3 font-sans tracking-wide opacity-80 flex items-center gap-1.5">
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-brand-dimText/60"></span>
+                  Sample dataset — synthetic records for demonstration purposes
                 </div>
               </div>
             </div>
@@ -642,7 +813,7 @@
                       <text x="12" y="4" fill="#FFFFFF" fontSize="10" fontWeight="bold">Shivajinagar (88%)</text>
                     </g>
                   </svg>
-                  
+
                   <div className="absolute bottom-3 left-3 right-3 bg-[#0E1116]/90 backdrop-blur-md p-3 rounded-lg border border-white/10 flex items-center justify-between text-xs">
                     <div>
                       <div className="font-bold text-white">Click map to open full dashboard</div>
@@ -658,11 +829,145 @@
       );
     };
 
+    // MAIN APP CONTAINER
+    const App = () => {
+      const [currentUser, setCurrentUser] = useState(null);
+      const [activeTab, setActiveTab] = useState('hero');
+      const [selectedPin, setSelectedPin] = useState('pin-1');
+      const [role, setRole] = useState('Investigator');
+      const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+      const handleLoginSuccess = (user) => {
+        setCurrentUser(user);
+        setRole(user.role);
+        setActiveTab('hero');
+      };
+
+      const handleLogout = () => {
+        setCurrentUser(null);
+        setMobileNavOpen(false);
+      };
+
+      if (!currentUser) {
+        return <LoginScreen onLoginSuccess={handleLoginSuccess} />;
+      }
+
+      return (
+        <div className="min-h-screen flex flex-col lg:flex-row relative bg-[#0A0A12] text-white">
+          {/* Top Header for Mobile Devices */}
+          <header className="lg:hidden bg-[#0A0A12]/95 backdrop-blur-md border-b border-white/10 p-4 flex items-center justify-between sticky top-0 z-30">
+            <Logo />
+            <button
+              onClick={() => setMobileNavOpen(!mobileNavOpen)}
+              className="p-2 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all"
+            >
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={mobileNavOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
+              </svg>
+            </button>
+          </header>
+
+          <SidebarNav
+            activeTab={activeTab}
+            setActiveTab={(tab) => { setActiveTab(tab); setMobileNavOpen(false); }}
+            currentUser={currentUser}
+            onLogout={handleLogout}
+            role={role}
+            setRole={setRole}
+            mobileNavOpen={mobileNavOpen}
+            setMobileNavOpen={setMobileNavOpen}
+          />
+
+          <div className="flex-1 flex flex-col min-w-0">
+            <main className="flex-1 flex flex-col min-w-0">
+              {activeTab === 'hero' && (
+                <HeroScreen onExplore={() => setActiveTab('dashboard')} />
+              )}
+
+              {activeTab === 'dashboard' && (
+                <DashboardScreen
+                  selectedPin={selectedPin}
+                  setSelectedPin={setSelectedPin}
+                />
+              )}
+
+              {activeTab === 'network' && (
+                <NetworkScreen />
+              )}
+
+              {activeTab === 'alerts' && (
+                <AlertsScreen />
+              )}
+
+              {activeTab === 'audit' && role === 'Supervisor' && (
+                <AuditScreen />
+              )}
+            </main>
+
+            <footer className="border-t border-white/10 py-4 px-6 md:px-8 text-xs text-brand-dimText flex flex-wrap items-center justify-between gap-4 bg-[#0A0A12]/90 backdrop-blur-md">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-brand-red"></span>
+                <span>CrimeVision AI · Karnataka State Police SCRB Hackathon Prototype</span>
+              </div>
+              <div>Logged in as: <strong className="text-white">{currentUser.name}</strong> ({currentUser.badge})</div>
+            </footer>
+          </div>
+        </div>
+      );
+    };
+
     // SCREEN 2: DASHBOARD WITH HOTSPOT MAP & RISK PANEL
     const DashboardScreen = ({ selectedPin, setSelectedPin }) => {
       const [showWhyScore, setShowWhyScore] = useState(false);
+      const [showSocioEconomic, setShowSocioEconomic] = useState(false);
+      const [selectedDistrict, setSelectedDistrict] = useState('All');
 
-      const activePin = MOCK_PINS.find(p => p.id === selectedPin) || MOCK_PINS[0];
+      const districts = ['All', ...new Set(MOCK_PINS.map(p => p.district))];
+
+      const filteredPins = selectedDistrict === 'All'
+        ? MOCK_PINS
+        : MOCK_PINS.filter(p => p.district === selectedDistrict);
+
+      const activePin = filteredPins.find(p => p.id === selectedPin) || filteredPins[0] || MOCK_PINS[0];
+
+      const handleDistrictChange = (e) => {
+        const dist = e.target.value;
+        setSelectedDistrict(dist);
+        const matching = dist === 'All' ? MOCK_PINS : MOCK_PINS.filter(p => p.district === dist);
+        if (matching.length > 0) {
+          setSelectedPin(matching[0].id);
+        }
+      };
+
+      const handleZoneChange = (e) => {
+        const pinId = e.target.value;
+        setSelectedPin(pinId);
+        const targetPin = MOCK_PINS.find(p => p.id === pinId);
+        if (targetPin && selectedDistrict !== 'All' && targetPin.district !== selectedDistrict) {
+          setSelectedDistrict(targetPin.district);
+        }
+      };
+
+      // Precision label positioning map: guarantees zero label collisions & zero selection ring overlaps
+      const getPinLabelTransform = (pin) => {
+        const labelWidth = pin.title.length * 7.5 + 40;
+        const halfW = labelWidth / 2;
+
+        switch (pin.id) {
+          case 'pin-1': // Shivajinagar / Zone 14 (x:58%, y:38%) -> Place BELOW pin center (Y = 224px)
+            return `translate(-${halfW}, 34)`;
+          case 'pin-2': // Peenya Industrial Area (x:32%, y:28%) -> Place ABOVE pin center (Y = 104px)
+            return `translate(-${halfW}, -36)`;
+          case 'pin-3': // Jayanagar 4th Block (x:48%, y:62%) -> Place BELOW pin center (Y = 344px)
+            return `translate(-${halfW}, 34)`;
+          case 'pin-4': // MG Road Transit Corridor (x:72%, y:48%) -> Place ABOVE pin center (Y = 204px)
+            return `translate(-${halfW - 20}, -36)`;
+          case 'pin-5': // Indiranagar 100ft Rd (x:82%, y:35%) -> Place ABOVE-LEFT pin center (Y = 139px)
+            return `translate(-${labelWidth - 10}, -36)`;
+          default:
+            return `translate(-${halfW}, -36)`;
+        }
+      };
 
       return (
         <div className="py-6 px-6 max-w-7xl mx-auto flex-1 flex flex-col">
@@ -671,20 +976,76 @@
               <h1 className="text-2xl font-extrabold text-white tracking-tight">Crime Hotspot & Risk Analytics Command</h1>
               <p className="text-xs text-brand-grayText">Karnataka State Police · SCRB Regional Grid View</p>
             </div>
-            <div className="flex items-center gap-3">
-              <span className="text-xs text-brand-dimText">Legend:</span>
-              <span className="inline-flex items-center gap-1.5 text-xs text-white"><span className="w-2.5 h-2.5 rounded-full bg-brand-red"></span> High Risk</span>
-              <span className="inline-flex items-center gap-1.5 text-xs text-white"><span className="w-2.5 h-2.5 rounded-full bg-orange-500"></span> Medium Risk</span>
-              <span className="inline-flex items-center gap-1.5 text-xs text-white"><span className="w-2.5 h-2.5 rounded-full bg-teal-500"></span> Low Risk</span>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                onClick={() => setShowSocioEconomic(!showSocioEconomic)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all border flex items-center gap-2 ${showSocioEconomic
+                    ? 'bg-emerald-500/25 border-emerald-400 text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.4)] ring-2 ring-emerald-500/30'
+                    : 'bg-white/5 border-white/15 text-brand-grayText hover:text-white hover:bg-white/10'
+                  }`}
+              >
+                <span className={`w-2.5 h-2.5 rounded-full ${showSocioEconomic ? 'bg-emerald-400 animate-ping' : 'bg-brand-dimText'}`}></span>
+                Socio-Economic Layer {showSocioEconomic ? '(ACTIVE)' : ''}
+              </button>
+
+              <div className="flex items-center gap-2 border-l border-white/10 pl-3">
+                <span className="text-xs text-brand-dimText">Risk Legend:</span>
+                <span className="inline-flex items-center gap-1 text-xs text-white"><span className="w-2.5 h-2.5 rounded-full bg-brand-red"></span> High</span>
+                <span className="inline-flex items-center gap-1 text-xs text-white"><span className="w-2.5 h-2.5 rounded-full bg-orange-500"></span> Medium</span>
+                <span className="inline-flex items-center gap-1 text-xs text-white"><span className="w-2.5 h-2.5 rounded-full bg-teal-500"></span> Low</span>
+              </div>
             </div>
+          </div>
+
+          {/* Breadcrumb Navigation Hierarchy */}
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold bg-white/5 border border-white/10 px-3.5 py-2 rounded-xl text-brand-grayText mb-4">
+            <span className="text-brand-dimText uppercase text-[10px] tracking-wider font-extrabold mr-1">Hierarchy Drill-Down:</span>
+            <button
+              onClick={() => { setSelectedDistrict('All'); setSelectedPin(MOCK_PINS[0].id); }}
+              className="text-white hover:text-brand-red transition-colors flex items-center gap-1 font-bold"
+            >
+              Karnataka State
+            </button>
+            <span className="text-brand-dimText font-bold">›</span>
+            <select
+              value={selectedDistrict}
+              onChange={handleDistrictChange}
+              className="bg-[#0E1116] text-white font-bold outline-none cursor-pointer border border-white/20 px-2.5 py-1 rounded-lg text-xs hover:border-brand-red/60 transition-all"
+            >
+              <option value="All">All Districts ({MOCK_PINS.length} Zones)</option>
+              {districts.filter(d => d !== 'All').map(d => (
+                <option key={d} value={d}>{d}</option>
+              ))}
+            </select>
+            <span className="text-brand-dimText font-bold">›</span>
+            <select
+              value={activePin.id}
+              onChange={handleZoneChange}
+              className="bg-[#0E1116] text-brand-red font-extrabold outline-none cursor-pointer border border-brand-red/60 px-2.5 py-1 rounded-lg text-xs hover:border-brand-red transition-all shadow-[0_0_10px_rgba(232,68,46,0.2)]"
+            >
+              {filteredPins.map(p => (
+                <option key={p.id} value={p.id}>{p.title}</option>
+              ))}
+            </select>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1">
             <div className="lg:col-span-7 glass-panel p-4 rounded-2xl relative min-h-[460px] flex flex-col justify-between overflow-hidden">
-              <div className="absolute top-4 left-4 z-10 flex items-center gap-2 bg-[#0E1116]/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 text-xs">
+              <div className="absolute top-4 left-4 z-10 flex items-center gap-2 bg-[#0E1116]/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 text-xs">
                 <span className="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
-                <span className="font-semibold text-white">Interactive Map — Select Pin to Inspect</span>
+                <span className="font-semibold text-white">Interactive Grid — Click Pin to Inspect</span>
               </div>
+
+              {/* Urbanization Index Legend when Socio-Economic Layer is ON */}
+              {showSocioEconomic && (
+                <div className="absolute top-4 right-4 z-10 flex items-center gap-2 bg-[#0E1116]/95 backdrop-blur-md px-3 py-1.5 rounded-xl border border-emerald-400/40 text-xs shadow-2xl animate-fadeIn">
+                  <span className="text-emerald-400 font-extrabold text-[10px] uppercase tracking-wider">Urbanization Index:</span>
+                  <span className="inline-flex items-center gap-1 text-[11px] text-cyan-300 font-bold"><span className="w-2.5 h-2.5 rounded-sm bg-cyan-400 border border-cyan-200"></span> Low</span>
+                  <span className="inline-flex items-center gap-1 text-[11px] text-amber-300 font-bold"><span className="w-2.5 h-2.5 rounded-sm bg-amber-400 border border-amber-200"></span> Medium</span>
+                  <span className="inline-flex items-center gap-1 text-[11px] text-rose-300 font-bold"><span className="w-2.5 h-2.5 rounded-sm bg-rose-500 border border-rose-300"></span> High</span>
+                </div>
+              )}
 
               <div className="w-full h-full relative flex-1 bg-[#090C12] rounded-xl border border-white/10 overflow-hidden my-2 flex items-center justify-center">
                 <svg className="w-full h-full min-h-[400px]" viewBox="0 0 800 500">
@@ -692,6 +1053,22 @@
                     <radialGradient id="hotspotGlow" cx="50%" cy="50%" r="50%">
                       <stop offset="0%" stopColor="#E8442E" stopOpacity="0.6" />
                       <stop offset="100%" stopColor="#E8442E" stopOpacity="0" />
+                    </radialGradient>
+                    {/* Bold, vibrant gradient definitions for Socio-Economic Heatmap */}
+                    <radialGradient id="socioLow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="#06B6D4" stopOpacity="0.75" />
+                      <stop offset="45%" stopColor="#06B6D4" stopOpacity="0.4" />
+                      <stop offset="100%" stopColor="#06B6D4" stopOpacity="0" />
+                    </radialGradient>
+                    <radialGradient id="socioMed" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.75" />
+                      <stop offset="45%" stopColor="#F59E0B" stopOpacity="0.4" />
+                      <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
+                    </radialGradient>
+                    <radialGradient id="socioHigh" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="#F43F5E" stopOpacity="0.8" />
+                      <stop offset="45%" stopColor="#F43F5E" stopOpacity="0.45" />
+                      <stop offset="100%" stopColor="#F43F5E" stopOpacity="0" />
                     </radialGradient>
                     <pattern id="dashGrid" width="40" height="40" patternUnits="userSpaceOnUse">
                       <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255, 255, 255, 0.04)" strokeWidth="1" />
@@ -701,26 +1078,49 @@
                   <rect width="100%" height="100%" fill="url(#dashGrid)" />
 
                   <path d="M 80,120 Q 220,60 420,100 T 720,140 L 750,380 L 450,440 L 120,400 Z" fill="rgba(255,255,255,0.015)" stroke="rgba(255,255,255,0.1)" strokeWidth="1.5" strokeDasharray="4 4" />
-                  
+
+                  {/* Base Hotspot Ambient Glows */}
                   <circle cx="464" cy="190" r="90" fill="url(#hotspotGlow)" />
                   <circle cx="256" cy="140" r="110" fill="url(#hotspotGlow)" />
 
-                  {MOCK_PINS.map(pin => {
+                  {/* Translucent Socio-Economic Overlay Heatmap Blobs */}
+                  {showSocioEconomic && MOCK_PINS.map(pin => {
+                    const posX = (pin.coords.x / 100) * 800;
+                    const posY = (pin.coords.y / 100) * 500;
+                    const gradId = pin.socioEconomic.density === 'High'
+                      ? 'url(#socioHigh)'
+                      : pin.socioEconomic.density === 'Medium'
+                        ? 'url(#socioMed)'
+                        : 'url(#socioLow)';
+
+                    return (
+                      <g key={`socio-${pin.id}`}>
+                        <circle cx={posX} cy={posY} r="160" fill={gradId} />
+                        <circle cx={posX} cy={posY} r="70" fill={gradId} opacity="0.9" />
+                      </g>
+                    );
+                  })}
+
+                  {/* Filtered Pins with smart directional label offsets */}
+                  {filteredPins.map(pin => {
                     const isSelected = pin.id === activePin.id;
                     const posX = (pin.coords.x / 100) * 800;
                     const posY = (pin.coords.y / 100) * 500;
 
+                    const labelTransform = getPinLabelTransform(pin);
+                    const labelWidth = pin.title.length * 7.5 + 40;
+
                     return (
-                      <g 
-                        key={pin.id} 
-                        transform={`translate(${posX}, ${posY})`} 
+                      <g
+                        key={pin.id}
+                        transform={`translate(${posX}, ${posY})`}
                         onClick={() => setSelectedPin(pin.id)}
                         className="cursor-pointer group"
                       >
-                        <circle 
-                          r={isSelected ? 26 : 18} 
-                          fill={pin.color} 
-                          opacity={isSelected ? 0.35 : 0.18} 
+                        <circle
+                          r={isSelected ? 26 : 18}
+                          fill={pin.color}
+                          opacity={isSelected ? 0.35 : 0.18}
                           className={pin.riskLevel === 'HIGH' ? 'animate-ping' : ''}
                         />
 
@@ -728,23 +1128,23 @@
                           <circle r="32" fill="none" stroke={pin.color} strokeWidth="1.5" strokeDasharray="3 3" />
                         )}
 
-                        <circle 
-                          r={isSelected ? 10 : 7} 
-                          fill={pin.color} 
-                          stroke="#FFFFFF" 
-                          strokeWidth={isSelected ? 2.5 : 1.5} 
+                        <circle
+                          r={isSelected ? 10 : 7}
+                          fill={pin.color}
+                          stroke="#FFFFFF"
+                          strokeWidth={isSelected ? 2.5 : 1.5}
                           className="transition-all duration-200"
                         />
 
-                        <g transform="translate(14, -8)">
-                          <rect 
-                            x="0" y="-12" 
-                            width={pin.title.length * 7.5 + 40} 
-                            height="22" 
-                            rx="11" 
-                            fill={isSelected ? '#0E1116' : 'rgba(14, 17, 22, 0.85)'} 
-                            stroke={isSelected ? pin.color : 'rgba(255,255,255,0.15)'} 
-                            strokeWidth="1" 
+                        <g transform={labelTransform}>
+                          <rect
+                            x="0" y="-12"
+                            width={labelWidth}
+                            height="22"
+                            rx="11"
+                            fill={isSelected ? '#0E1116' : 'rgba(14, 17, 22, 0.9)'}
+                            stroke={isSelected ? pin.color : 'rgba(255,255,255,0.2)'}
+                            strokeWidth={isSelected ? "1.5" : "1"}
                           />
                           <text x="10" y="3" fill="#FFFFFF" fontSize="11" fontWeight={isSelected ? "800" : "600"}>
                             {pin.title} ({pin.riskScore}%)
@@ -769,11 +1169,10 @@
                     <span className="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
                     AI Risk Assessment
                   </div>
-                  <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider ${
-                    activePin.riskLevel === 'HIGH' ? 'bg-brand-red/20 border border-brand-red/40 text-brand-red' :
-                    activePin.riskLevel === 'MEDIUM' ? 'bg-orange-500/20 border border-orange-500/40 text-orange-400' :
-                    'bg-teal-500/20 border border-teal-500/40 text-teal-400'
-                  }`}>
+                  <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider ${activePin.riskLevel === 'HIGH' ? 'bg-brand-red/20 border border-brand-red/40 text-brand-red' :
+                      activePin.riskLevel === 'MEDIUM' ? 'bg-orange-500/20 border border-orange-500/40 text-orange-400' :
+                        'bg-teal-500/20 border border-teal-500/40 text-teal-400'
+                    }`}>
                     {activePin.riskLevel} RISK
                   </span>
                 </div>
@@ -790,18 +1189,24 @@
                 </div>
 
                 <div className="w-full h-2.5 bg-white/10 rounded-full overflow-hidden mb-4">
-                  <div 
-                    className="h-full rounded-full transition-all duration-700 ease-out shadow-[0_0_12px_rgba(232,68,46,0.8)]" 
+                  <div
+                    className="h-full rounded-full transition-all duration-700 ease-out shadow-[0_0_12px_rgba(232,68,46,0.8)]"
                     style={{ width: `${activePin.riskScore}%`, backgroundColor: activePin.color }}
                   ></div>
                 </div>
 
-                <div className="bg-white/5 border border-white/10 p-3.5 rounded-xl mb-4 text-xs text-brand-grayText leading-relaxed">
-                  <strong className="text-white font-semibold block mb-1">AI Explanation:</strong>
-                  "{activePin.explanation}"
+                <div className="bg-white/5 border border-white/10 p-3.5 rounded-xl mb-4 text-xs text-brand-grayText leading-relaxed space-y-2">
+                  <div>
+                    <strong className="text-white font-semibold block mb-1">AI Explanation:</strong>
+                    "{activePin.explanation}"
+                  </div>
+                  <div className="pt-2 border-t border-white/10 text-[11px] font-sans">
+                    <strong className="text-brand-dimText font-bold uppercase tracking-wider">SOCIO-ECONOMIC CORRELATION: </strong>
+                    <span className="text-white font-semibold">{activePin.socioEconomic.label}</span>
+                  </div>
                 </div>
 
-                <button 
+                <button
                   onClick={() => setShowWhyScore(!showWhyScore)}
                   className="w-full py-2.5 px-4 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-between"
                 >
@@ -843,6 +1248,7 @@
     const NetworkScreen = () => {
       const svgRef = useRef(null);
       const [selectedNode, setSelectedNode] = useState(null);
+      const [showSimilarCases, setShowSimilarCases] = useState(false);
 
       useEffect(() => {
         if (!svgRef.current) return;
@@ -872,12 +1278,12 @@
         const nodes = MOCK_GRAPH_DATA.nodes.map(d => ({ ...d }));
         const links = MOCK_GRAPH_DATA.links.map(d => ({ ...d }));
 
-        // Balanced force parameters centered in virtual canvas
+        // Balanced force parameters centered in virtual canvas with generous separation
         const simulation = d3.forceSimulation(nodes)
-          .force('link', d3.forceLink(links).id(d => d.id).distance(110))
-          .force('charge', d3.forceManyBody().strength(-240))
+          .force('link', d3.forceLink(links).id(d => d.id).distance(150))
+          .force('charge', d3.forceManyBody().strength(-550))
           .force('center', d3.forceCenter(VIRTUAL_WIDTH / 2, VIRTUAL_HEIGHT / 2))
-          .force('collision', d3.forceCollide().radius(35));
+          .force('collision', d3.forceCollide().radius(45));
 
         // Links
         const link = container.append('g')
@@ -888,16 +1294,29 @@
           .attr('stroke-opacity', 0.5)
           .attr('stroke-width', 2);
 
-        // Link text labels
-        const linkText = container.append('g')
-          .selectAll('text')
+        // Link text labels with dark pill badge background for zero visual collision
+        const linkTextGroup = container.append('g')
+          .selectAll('g')
           .data(links)
-          .join('text')
+          .join('g');
+
+        linkTextGroup.append('rect')
+          .attr('fill', '#0E1116')
+          .attr('stroke', 'rgba(232, 68, 46, 0.45)')
+          .attr('stroke-width', '1')
+          .attr('rx', '4')
+          .attr('x', d => -(d.relation.length * 3.2 + 5))
+          .attr('y', -8)
+          .attr('width', d => d.relation.length * 6.4 + 10)
+          .attr('height', 14);
+
+        linkTextGroup.append('text')
           .text(d => d.relation)
-          .attr('font-size', '10px')
-          .attr('font-weight', '600')
-          .attr('fill', '#9CA3AF')
-          .attr('text-anchor', 'middle');
+          .attr('font-size', '9px')
+          .attr('font-weight', '700')
+          .attr('fill', '#E5E7EB')
+          .attr('text-anchor', 'middle')
+          .attr('dy', '3');
 
         // Nodes group
         const node = container.append('g')
@@ -943,7 +1362,7 @@
           .attr('font-weight', 'bold')
           .attr('fill', '#FFFFFF');
 
-        // Tick simulation update with padding bounds
+        // Tick simulation update with padding bounds & staggered edge midpoints
         simulation.on('tick', () => {
           link
             .attr('x1', d => Math.max(30, Math.min(VIRTUAL_WIDTH - 30, d.source.x)))
@@ -951,9 +1370,21 @@
             .attr('x2', d => Math.max(30, Math.min(VIRTUAL_WIDTH - 30, d.target.x)))
             .attr('y2', d => Math.max(30, Math.min(VIRTUAL_HEIGHT - 30, d.target.y)));
 
-          linkText
-            .attr('x', d => (d.source.x + d.target.x) / 2)
-            .attr('y', d => (d.source.y + d.target.y) / 2 - 4);
+          linkTextGroup.attr('transform', (d, i) => {
+            const fraction = (i % 2 === 0 ? 0.42 : 0.58);
+            const lx = d.source.x + (d.target.x - d.source.x) * fraction;
+            const ly = d.source.y + (d.target.y - d.source.y) * fraction;
+
+            const dx = d.target.x - d.source.x;
+            const dy = d.target.y - d.source.y;
+            const len = Math.sqrt(dx * dx + dy * dy) || 1;
+            const perpOffset = (i % 2 === 0 ? 14 : -14);
+
+            const finalX = Math.max(35, Math.min(VIRTUAL_WIDTH - 35, lx + (-dy / len) * perpOffset));
+            const finalY = Math.max(25, Math.min(VIRTUAL_HEIGHT - 25, ly + (dx / len) * perpOffset));
+
+            return `translate(${finalX},${finalY})`;
+          });
 
           node.attr('transform', d => {
             const clampedX = Math.max(40, Math.min(VIRTUAL_WIDTH - 40, d.x));
@@ -973,7 +1404,7 @@
               <h1 className="text-2xl font-extrabold text-white tracking-tight">Cross-District Suspect Intelligence Graph</h1>
               <p className="text-xs text-brand-grayText">Karnataka SCRB Offender Link Topology & Shared Assets</p>
             </div>
-            
+
             <div className="flex items-center gap-3 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full text-xs">
               <span className="text-brand-dimText uppercase text-[10px] font-bold">Legend:</span>
               <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-brand-red"></span> Suspect</span>
@@ -1026,6 +1457,39 @@
                     <span className="text-brand-red font-semibold">{activeNode.role}</span>
                   </div>
                 </div>
+
+                {/* Similar Past Cases Expandable Section */}
+                <div className="mt-5 pt-3 border-t border-white/10">
+                  <button
+                    onClick={() => setShowSimilarCases(!showSimilarCases)}
+                    className="w-full flex items-center justify-between text-xs text-brand-red font-bold hover:underline transition-all"
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <svg className="w-4 h-4 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                      Similar Past Cases (3 MO Matches)
+                    </span>
+                    <span className="text-[10px]">{showSimilarCases ? '▲ Hide' : '▼ View'}</span>
+                  </button>
+
+                  {showSimilarCases && (
+                    <div className="mt-3 space-y-2 bg-white/5 p-3 rounded-xl border border-white/10 text-[11px] text-brand-grayText">
+                      <div className="flex justify-between items-center pb-1 border-b border-white/5">
+                        <span className="font-mono text-white font-bold">FIR-2024-0941</span>
+                        <span className="text-brand-dimText">Commercial Theft · Zone 14</span>
+                      </div>
+                      <div className="flex justify-between items-center py-1 border-b border-white/5">
+                        <span className="font-mono text-white font-bold">FIR-2025-0182</span>
+                        <span className="text-brand-dimText">Cargo Intrusion · Peenya</span>
+                      </div>
+                      <div className="flex justify-between items-center pt-1">
+                        <span className="font-mono text-white font-bold">FIR-2025-1102</span>
+                        <span className="text-brand-dimText">Vehicle Snatch · Jayanagar</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </div>
@@ -1035,8 +1499,10 @@
 
     // SCREEN 4: ALERTS & TREND PANEL
     const AlertsScreen = () => {
+      const [activeActionAlert, setActiveActionAlert] = useState(null);
+
       return (
-        <div className="py-6 px-6 max-w-7xl mx-auto flex-1 flex flex-col">
+        <div className="py-6 px-6 max-w-7xl mx-auto flex-1 flex flex-col relative">
           <div className="mb-4">
             <h1 className="text-2xl font-extrabold text-white tracking-tight">Real-Time Alerts & Incident Trend Monitoring</h1>
             <p className="text-xs text-brand-grayText">Karnataka SCRB Automated Threat Intelligence Feed</p>
@@ -1093,11 +1559,10 @@
                 {MOCK_ALERTS.map(alert => (
                   <div key={alert.id} className="glass-card p-4 rounded-xl flex items-center justify-between border-l-4 border-l-brand-red hover:bg-white/5 transition-all">
                     <div className="flex items-center gap-4">
-                      <span className={`px-2.5 py-1 rounded-md text-[10px] font-extrabold uppercase ${
-                        alert.severity === 'CRITICAL' ? 'bg-brand-red text-white' :
-                        alert.severity === 'HIGH' ? 'bg-orange-500 text-white' :
-                        'bg-yellow-500 text-black'
-                      }`}>
+                      <span className={`px-2.5 py-1 rounded-md text-[10px] font-extrabold uppercase ${alert.severity === 'CRITICAL' ? 'bg-brand-red text-white' :
+                          alert.severity === 'HIGH' ? 'bg-orange-500 text-white' :
+                            'bg-yellow-500 text-black'
+                        }`}>
                         {alert.severity}
                       </span>
                       <div>
@@ -1107,7 +1572,13 @@
                         </div>
                       </div>
                     </div>
-                    <button className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-white hover:bg-white/10">
+                    <button
+                      onClick={() => setActiveActionAlert(alert)}
+                      className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-brand-red/20 to-brand-darkRed/40 border border-brand-red/40 text-xs font-bold text-white hover:bg-brand-red/30 transition-all flex items-center gap-1.5 shadow-[0_0_12px_rgba(232,68,46,0.15)]"
+                    >
+                      <svg className="w-3.5 h-3.5 text-brand-red" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                      </svg>
                       Action Plan
                     </button>
                   </div>
@@ -1115,6 +1586,74 @@
               </div>
             </div>
           </div>
+
+          {/* Investigator Decision Support Action Plan Modal */}
+          {activeActionAlert && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fadeIn">
+              <div className="w-full max-w-lg glass-panel p-6 rounded-2xl border border-brand-red/40 shadow-2xl relative">
+                <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-brand-red animate-pulse"></span>
+                    <h3 className="text-sm font-extrabold text-white uppercase tracking-wider">
+                      Investigator Decision Support — Action Plan
+                    </h3>
+                  </div>
+                  <button
+                    onClick={() => setActiveActionAlert(null)}
+                    className="text-brand-dimText hover:text-white text-base font-bold px-2 py-0.5 rounded-lg hover:bg-white/10 transition-all"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <div className="mb-5 bg-white/5 p-3.5 rounded-xl border border-white/10">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="text-xs font-mono font-bold text-brand-red">{activeActionAlert.code}</span>
+                    <span className={`text-[10px] px-2 py-0.5 rounded font-extrabold uppercase ${activeActionAlert.severity === 'CRITICAL' ? 'bg-brand-red/20 text-brand-red border border-brand-red/40' :
+                        activeActionAlert.severity === 'HIGH' ? 'bg-orange-500/20 text-orange-400 border border-orange-500/40' :
+                          'bg-yellow-500/20 text-yellow-400 border border-yellow-500/40'
+                      }`}>
+                      {activeActionAlert.severity}
+                    </span>
+                  </div>
+                  <div className="text-sm font-bold text-white mb-1 leading-snug">{activeActionAlert.title}</div>
+                  <div className="text-xs text-brand-dimText">District: {activeActionAlert.district} · Time: {activeActionAlert.time}</div>
+                </div>
+
+                <div className="space-y-3 mb-6">
+                  <div className="text-[11px] font-bold text-brand-dimText uppercase tracking-wider">
+                    Automated AI Recommended Next Steps:
+                  </div>
+                  {activeActionAlert.actionPlan && activeActionAlert.actionPlan.map((step, idx) => (
+                    <div key={idx} className="flex items-start gap-3 p-3 bg-white/5 rounded-xl border border-white/10 hover:border-brand-red/30 transition-all">
+                      <span className="w-5 h-5 rounded-full bg-brand-red/20 border border-brand-red/40 text-brand-red font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                        {idx + 1}
+                      </span>
+                      <div className="text-xs text-white font-medium leading-relaxed">{step}</div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex items-center justify-end gap-3 pt-3 border-t border-white/10">
+                  <button
+                    onClick={() => setActiveActionAlert(null)}
+                    className="px-4 py-2 rounded-xl bg-white/5 border border-white/15 text-xs font-bold text-brand-grayText hover:text-white hover:bg-white/10 transition-all"
+                  >
+                    Dismiss
+                  </button>
+                  <button
+                    onClick={() => {
+                      alert(`Action Plan logged for ${activeActionAlert.code}! Recommended steps dispatched to sector SHO.`);
+                      setActiveActionAlert(null);
+                    }}
+                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-brand-red to-brand-darkRed text-xs font-bold text-white uppercase tracking-wider shadow-lg hover:shadow-brand-red/40 transition-all"
+                  >
+                    Dispatch & Log Action &rarr;
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       );
     };
@@ -1139,10 +1678,13 @@
                 <span className="w-2.5 h-2.5 rounded-full bg-brand-red animate-pulse"></span>
                 Official System Activity Ledger (Encrypted Audit Trail)
               </div>
-              <button 
-                onClick={() => alert('Exporting Official SCRB Compliance Audit Log PDF...')}
-                className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs font-bold text-white hover:bg-white/10"
+              <button
+                onClick={() => window.print()}
+                className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-brand-red to-brand-darkRed text-xs font-bold text-white uppercase tracking-wider shadow-lg hover:shadow-brand-red/40 transition-all flex items-center gap-2"
               >
+                <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                </svg>
                 Export Audit PDF &rarr;
               </button>
             </div>
@@ -1172,78 +1714,9 @@
       );
     };
 
-    // MAIN APP CONTAINER
-    const App = () => {
-      const [currentUser, setCurrentUser] = useState(null);
-      const [activeTab, setActiveTab] = useState('hero');
-      const [selectedPin, setSelectedPin] = useState('pin-1');
-      const [role, setRole] = useState('Investigator');
-
-      const handleLoginSuccess = (user) => {
-        setCurrentUser(user);
-        setRole(user.role);
-        setActiveTab('hero');
-      };
-
-      const handleLogout = () => {
-        setCurrentUser(null);
-      };
-
-      if (!currentUser) {
-        return <LoginScreen onLoginSuccess={handleLoginSuccess} />;
-      }
-
-      return (
-        <div className="min-h-screen flex relative">
-          <SidebarNav 
-            activeTab={activeTab} 
-            setActiveTab={setActiveTab} 
-            currentUser={currentUser}
-            onLogout={handleLogout}
-            role={role} 
-            setRole={setRole} 
-          />
-
-          <div className="flex-1 flex flex-col">
-            <main className="flex-1 flex flex-col">
-              {activeTab === 'hero' && (
-                <HeroScreen onExplore={() => setActiveTab('dashboard')} />
-              )}
-
-              {activeTab === 'dashboard' && (
-                <DashboardScreen 
-                  selectedPin={selectedPin} 
-                  setSelectedPin={setSelectedPin} 
-                />
-              )}
-
-              {activeTab === 'network' && (
-                <NetworkScreen />
-              )}
-
-              {activeTab === 'alerts' && (
-                <AlertsScreen />
-              )}
-
-              {activeTab === 'audit' && role === 'Supervisor' && (
-                <AuditScreen />
-              )}
-            </main>
-
-            <footer className="border-t border-white/10 py-4 px-8 text-xs text-brand-dimText flex flex-wrap items-center justify-between gap-4 bg-[#0A0A12]/90 backdrop-blur-md">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-brand-red"></span>
-                <span>CrimeVision AI · Karnataka State Police SCRB Hackathon Prototype</span>
-              </div>
-              <div>Logged in as: <strong className="text-white">{currentUser.name}</strong> ({currentUser.badge})</div>
-            </footer>
-          </div>
-        </div>
-      );
-    };
-
     const root = ReactDOM.createRoot(document.getElementById('root'));
     root.render(<App />);
   </script>
 </body>
+
 </html>
