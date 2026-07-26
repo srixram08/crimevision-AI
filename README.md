@@ -10,7 +10,7 @@ CrimeVision AI is an AI-powered crime analytics and visualization platform devel
 
 The platform is built entirely using synthetic data for demonstration purposes, ensuring privacy while showcasing the potential of AI-assisted policing.
 
-🔗 **Live Demo:** https://crimevision-ai-chi.vercel.app/
+🔗 **Live Demo:** https://crimevision-ai-cqetlerx.onslate.in/
 
 ---
 
